@@ -15,6 +15,13 @@
       "when": 1795831397529,
       "tag": "0001_add_pge_sample_inboxes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795831818019,
+      "tag": "0002_restrict_pge_sample_inbox_privileges",
+      "breakpoints": true
     }
   ]
 }

@@ -3,3 +3,5 @@
 - Keep `/pge/*` sample screens separate from the existing utility integration and public homepage so testing cannot enable live PG&E transport.
 - Sample callback codes are encrypted server-side; sample notifications are unverified inbox records only, never authorization or sync instructions.
 - Public sample notification ingestion is bounded and rate-limited at the database insert boundary; verified PG&E authentication is required before production use.
+- Generate physical HTML entry files for the sample registration paths during postbuild so GitHub Pages serves direct requests without depending on its 404 fallback.
+- Encrypt sample callback codes with a dedicated server-only secret derived into an AES-GCM key; never modify the existing integration encryption secret for sample testing.

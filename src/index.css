@@ -90,3 +90,20 @@
     background-color: hsl(214 94.6% 92.7% / 0.35);
   }
 }
+
+/* Scoped brand tokens: sample operational pages never retheme the homepage. */
+.pge-sample {
+  --background: 204 45% 98%;
+  --foreground: 217 39% 25%;
+  --card: 0 0% 100%;
+  --card-foreground: 217 39% 25%;
+  --primary: 172 40% 50%;
+  --primary-foreground: 0 0% 100%;
+  --muted: 204 45% 98%;
+  --muted-foreground: 214 18% 43%;
+  --accent: 148 49% 91%;
+  --accent-foreground: 217 39% 25%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 172 40% 50%;
+}

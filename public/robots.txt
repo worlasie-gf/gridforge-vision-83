@@ -3,3 +3,4 @@ Disallow: /login
 Disallow: /connect/
 Disallow: /oauth/
 Disallow: /admin/
+Disallow: /pge/

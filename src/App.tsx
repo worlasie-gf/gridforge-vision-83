@@ -13,6 +13,9 @@ import PgeCallback from "./pages/PgeCallback";
 import AdminDataConnections from "./pages/AdminDataConnections";
 import { AuthProvider } from "./lib/auth-context";
 import { RequireAuth, RequireAdmin } from "./components/RouteGuards";
+import PgeSampleConnect from "./pages/PgeSampleConnect";
+import PgeSampleScope from "./pages/PgeSampleScope";
+import PgeSampleCallback from "./pages/PgeSampleCallback";
 
 const queryClient = new QueryClient();
 
@@ -38,6 +41,10 @@ const App = () => (
 
             {/* Private operational routes — not linked from public navigation */}
             <Route path="/login" element={<Login />} />
+            {/* Isolated sample registration pages; no live PG&E API calls. */}
+            <Route path="/pge/connect" element={<PgeSampleConnect />} />
+            <Route path="/pge/scope" element={<PgeSampleScope />} />
+            <Route path="/pge/oauth/callback" element={<PgeSampleCallback />} />
             {/* Publicly reachable so PG&E-initiated authorization can land here.
                 The page shows no customer data before authentication. */}
             <Route path="/connect/pge" element={<ConnectPge />} />

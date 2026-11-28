@@ -119,6 +119,60 @@ export type Database = {
         }
         Relationships: []
       }
+      pge_authorizations: {
+        Row: {
+          code_digest: string
+          code_encrypted: string
+          created_at: string
+          id: string
+          scope: string
+          status: string
+          verification_status: string
+        }
+        Insert: {
+          code_digest: string
+          code_encrypted: string
+          created_at?: string
+          id?: string
+          scope?: string
+          status?: string
+          verification_status?: string
+        }
+        Update: {
+          code_digest?: string
+          code_encrypted?: string
+          created_at?: string
+          id?: string
+          scope?: string
+          status?: string
+          verification_status?: string
+        }
+        Relationships: []
+      }
+      pge_notifications: {
+        Row: {
+          id: string
+          raw_body: string
+          received_at: string
+          status: string
+          verification_status: string
+        }
+        Insert: {
+          id?: string
+          raw_body: string
+          received_at?: string
+          status?: string
+          verification_status?: string
+        }
+        Update: {
+          id?: string
+          raw_body?: string
+          received_at?: string
+          status?: string
+          verification_status?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string

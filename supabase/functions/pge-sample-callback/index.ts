@@ -1,5 +1,5 @@
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-import { getAuthenticatedUser, serviceClient } from "../_shared/guards.ts";
+import { serviceClient } from "../_shared/guards.ts";
 import { encryptSampleCode } from "./encryption.ts";
 import { validSampleAuthorization } from "../_shared/pge-sample-validation.ts";
 
@@ -11,8 +11,8 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
   try {
-    const user = await getAuthenticatedUser(req);
-    if (!user) return json({ error: "Sign in to continue." }, 401);
+    // Public sample callback: an unverified pending inbox entry only, never
+    // an authenticated customer connection or an instruction to exchange tokens.
     const text = await req.text();
     if (new TextEncoder().encode(text).length > 16_000) return json({ error: "Invalid response." }, 400);
     const body: unknown = JSON.parse(text);

@@ -9,6 +9,9 @@ const json = (body: unknown, status = 200) => new Response(JSON.stringify(body),
 
 // Public SAMPLE inbox only: no claim of authenticated PG&E origin, no processing.
 // Confirm PG&E's required notification authentication before production use.
+// SAFETY FOR FUTURE PROCESSING: only fetch HTTPS URLs whose host is exactly
+// api.pge.com. Never follow any other URL from a notification body, including
+// redirects to another host. This sample inbox performs no outbound fetches.
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
   const contentType = req.headers.get("content-type") ?? "";

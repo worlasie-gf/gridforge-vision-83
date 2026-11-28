@@ -93,7 +93,7 @@ const LeadCaptureModal = ({ open, onOpenChange }: LeadCaptureModalProps) => {
         <div className="bg-[radial-gradient(ellipse_at_top_right,_hsl(199_88.7%_48.4%_/_0.10),_transparent_55%)] p-6 sm:p-8">
           <DialogHeader>
             <DialogTitle className="font-display text-2xl text-foreground">
-              Get early access
+              Book a demo
             </DialogTitle>
             <DialogDescription>
               Share what you are trying to verify, and GridForge will follow up.

@@ -1,7 +1,6 @@
 import { useState } from "react";
 
 import Footer from "@/components/Footer";
-import FutureSection from "@/components/FutureSection";
 import HeroSection from "@/components/HeroSection";
 import HowWeFitSection from "@/components/HowWeFitSection";
 import LeadCaptureModal from "@/components/LeadCaptureModal";
@@ -16,14 +15,13 @@ const Index = () => {
 
   return (
     <main className="bg-background min-h-screen">
-      <HeroSection />
+      <HeroSection onLeadCaptureOpen={() => setIsLeadModalOpen(true)} />
       <ProblemSection />
       <WhyItMattersSection />
       <HowWeFitSection />
       <TrustLadderSection />
       <TripleWinSection />
       <WhoWeServeSection />
-      <FutureSection onLeadCaptureOpen={() => setIsLeadModalOpen(true)} />
       <Footer />
       <LeadCaptureModal
         open={isLeadModalOpen}

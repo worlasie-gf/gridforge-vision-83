@@ -1,7 +1,11 @@
 import { motion } from "framer-motion";
 import logo from "@/assets/logo.png";
 
-const HeroSection = () => {
+type HeroSectionProps = {
+  onLeadCaptureOpen: () => void;
+};
+
+const HeroSection = ({ onLeadCaptureOpen }: HeroSectionProps) => {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden bg-background">
       <div className="absolute inset-0 grid-bg opacity-30" />
@@ -54,14 +58,21 @@ const HeroSection = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45 }}
           >
-            <a
-              href="#problem"
+            <button
+              type="button"
+              onClick={onLeadCaptureOpen}
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-medium text-sm hover:opacity-90 transition-opacity glow"
             >
-              See how it works
+              Book a demo
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
+            </button>
+            <a
+              href="#problem"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-border bg-card text-foreground font-medium text-sm hover:border-primary/40 transition-colors"
+            >
+              See how it works
             </a>
             <a
               href="#who-we-serve"

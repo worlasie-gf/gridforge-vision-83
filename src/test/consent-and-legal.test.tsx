@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { MemoryRouter } from "react-router-dom";
 import { ConsentShell } from "@/components/CookieBanner";
 import { canTrack, needsAnswer, readChoice, saveChoices } from "@/lib/consent";
+import entryHtml from "../../index.html?raw";
 
 const setGpc = (value: boolean | undefined) => {
   Object.defineProperty(navigator, "globalPrivacyControl", { configurable: true, value });
@@ -23,6 +24,27 @@ afterEach(() => {
 });
 
 describe("cookie consent rules", () => {
+  it("defaults click analytics to denied everywhere in the actual page entry script", async () => {
+    const script = entryHtml.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+    if (!script) throw new Error("Missing consent defaults script");
+    const runtime = window as unknown as {
+      consentAskEverywhere?: boolean;
+      dataLayer: IArguments[];
+      gtag?: (...args: unknown[]) => void;
+    };
+    runtime.consentAskEverywhere = false;
+    runtime.dataLayer = [];
+    // Run the shipped defaults, rather than relying on the test's global setup.
+    new Function("window", "navigator", "localStorage", script)(window, navigator, localStorage);
+    expect(runtime.consentAskEverywhere).toBe(true);
+    const globalDefault = Array.from(runtime.dataLayer[0] ?? []);
+    expect(globalDefault).toEqual([
+      "consent", "default", expect.objectContaining({ analytics_storage: "denied" }),
+    ]);
+    expect(await canTrack("analytics")).toBe(false);
+    expect(await needsAnswer(["analytics"])).toBe(true);
+  });
+
   it("holds back analytics until accepted and persists the visitor choice", async () => {
     expect(await canTrack("analytics")).toBe(false);
     expect(await needsAnswer(["analytics"])).toBe(true);

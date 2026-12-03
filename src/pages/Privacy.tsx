@@ -20,10 +20,18 @@ const COLLECTION_TABLE = [
   },
   {
     category: "Internet activity",
-    examples: "Site click activity and cookies (if accepted)",
+    examples: "Pages visited, clicks (if accepted), browser and device type",
     source: "Your browser on gridforge.energy",
-    purpose: "Measure site clicks to improve the site",
+    purpose: "Measure visits and accepted clicks to improve the site",
     sharedWith: "Analytics service provider (Lovable)",
+    sold: "No",
+  },
+  {
+    category: "Survey responses (anonymous)",
+    examples: "ZIP code, electricity provider, respondent category, notes",
+    source: "You, on our Demand Flexibility page",
+    purpose: "Understand demand flexibility interest",
+    sharedWith: "Not shared except hosting providers",
     sold: "No",
   },
 ];
@@ -185,7 +193,7 @@ export default function Privacy() {
           is kept for 90 days and daily summaries for a year.
         </p>
         <p>
-          Where we ask first, we record clicks only after you accept. Elsewhere, we record them until you say no. If
+          On every page, wherever you are, we record clicks only after you accept. If
           your browser sends a Global Privacy Control signal, we never record them. Your choice is saved in your browser
           for 6 months after you reject and 12 months after you accept. We count basic visit statistics for every
           visitor, whatever you choose on our cookie banner: pages visited, time on page, page speed and errors. This

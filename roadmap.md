@@ -12,6 +12,8 @@
 
 # Public legal pages, footer links, and cookie banner
 
+- [x] Update privacy tables and globally acceptance-only click disclosure; retain December 3, 2026 effective date; verify shipped global defaults, acceptance/rejection/GPC, all route footer links, and mobile layout.
+
 - [x] Add `/privacy`, `/terms`, `/security`, footer links on every page, `/pge/connect` & `/pge/scope` links, static postbuild routes, and Consent Mode cookie banner (GPC treated as Reject).
 - [x] Add CCPA 12-month collection table, request timeline/agent/children/SPI/GPC clauses to `/privacy`, and Notice at Collection box to `/pge/connect` and `/login`.
 - [x] Verify build (`build OK`), 12 unit tests, and Playwright checks (blocking modal, `/privacy` bottom panel + padding, Reject/Accept persistence, Cookie settings, GPC, mobile overflow).

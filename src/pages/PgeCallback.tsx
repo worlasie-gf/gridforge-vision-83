@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import PrivateMeta from "@/components/PrivateMeta";
+import { CompactLegalFooter } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 import logo from "@/assets/logo.png";
@@ -93,6 +94,7 @@ const PgeCallback = () => {
           )}
         </div>
       </main>
+      <CompactLegalFooter />
     </div>
   );
 };

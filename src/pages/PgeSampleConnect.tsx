@@ -27,6 +27,14 @@ export default function PgeSampleConnect() {
         <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
         <p>Your PG&amp;E password stays with PG&amp;E. No customer or utility data is displayed here.</p>
       </div>
+      <div className="mb-6 rounded-lg border border-border bg-card p-4 text-sm leading-relaxed text-muted-foreground">
+        We&apos;ll collect your PG&amp;E interval usage, billing/rate data, account numbers and service address to check
+        your site against its connection limit and keep a compliance record. We don&apos;t sell your data.{" "}
+        <Link to="/privacy" className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
+          Privacy Policy
+        </Link>
+        .
+      </div>
       {!loading && !user ? (
         <Button asChild className="w-full sm:w-auto" size="lg">
           <Link to={`/login?next=${encodeURIComponent("/pge/connect")}`}>Sign in to continue</Link>
@@ -36,6 +44,17 @@ export default function PgeSampleConnect() {
           Continue to PG&amp;E <ArrowUpRight />
         </Button>
       )}
+      <p className="mt-6 text-sm text-muted-foreground">
+        Read our{" "}
+        <Link to="/privacy" className="text-foreground underline underline-offset-4 hover:text-primary">
+          Privacy Policy
+        </Link>{" "}
+        and{" "}
+        <Link to="/security" className="text-foreground underline underline-offset-4 hover:text-primary">
+          Security practices
+        </Link>
+        .
+      </p>
       {message && <p role="status" className="mt-4 text-sm text-muted-foreground">{message}</p>}
     </PgeSampleLayout>
   );

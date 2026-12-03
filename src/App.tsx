@@ -16,6 +16,10 @@ import { RequireAuth, RequireAdmin } from "./components/RouteGuards";
 import PgeSampleConnect from "./pages/PgeSampleConnect";
 import PgeSampleScope from "./pages/PgeSampleScope";
 import PgeSampleCallback from "./pages/PgeSampleCallback";
+import Privacy from "./pages/Privacy";
+import Terms from "./pages/Terms";
+import Security from "./pages/Security";
+import { ConsentShell } from "./components/CookieBanner";
 
 const queryClient = new QueryClient();
 
@@ -35,40 +39,45 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <ScrollToTop />
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/demand-flexibility" element={<DemandFlexibility />} />
+          <ConsentShell>
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/demand-flexibility" element={<DemandFlexibility />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/terms" element={<Terms />} />
+              <Route path="/security" element={<Security />} />
 
-            {/* Private operational routes — not linked from public navigation */}
-            <Route path="/login" element={<Login />} />
-            {/* Isolated sample registration pages; no live PG&E API calls. */}
-            <Route path="/pge/connect" element={<PgeSampleConnect />} />
-            <Route path="/pge/scope" element={<PgeSampleScope />} />
-            <Route path="/pge/oauth/callback" element={<PgeSampleCallback />} />
-            {/* Publicly reachable so PG&E-initiated authorization can land here.
-                The page shows no customer data before authentication. */}
-            <Route path="/connect/pge" element={<ConnectPge />} />
+              {/* Private operational routes — not linked from public navigation */}
+              <Route path="/login" element={<Login />} />
+              {/* Isolated sample registration pages; no live PG&E API calls. */}
+              <Route path="/pge/connect" element={<PgeSampleConnect />} />
+              <Route path="/pge/scope" element={<PgeSampleScope />} />
+              <Route path="/pge/oauth/callback" element={<PgeSampleCallback />} />
+              {/* Publicly reachable so PG&E-initiated authorization can land here.
+                  The page shows no customer data before authentication. */}
+              <Route path="/connect/pge" element={<ConnectPge />} />
 
-            <Route
-              path="/oauth/pge/callback"
-              element={
-                <RequireAuth>
-                  <PgeCallback />
-                </RequireAuth>
-              }
-            />
-            <Route
-              path="/admin/data-connections"
-              element={
-                <RequireAdmin>
-                  <AdminDataConnections />
-                </RequireAdmin>
-              }
-            />
+              <Route
+                path="/oauth/pge/callback"
+                element={
+                  <RequireAuth>
+                    <PgeCallback />
+                  </RequireAuth>
+                }
+              />
+              <Route
+                path="/admin/data-connections"
+                element={
+                  <RequireAdmin>
+                    <AdminDataConnections />
+                  </RequireAdmin>
+                }
+              />
 
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </ConsentShell>
         </BrowserRouter>
       </TooltipProvider>
     </AuthProvider>

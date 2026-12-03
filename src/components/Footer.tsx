@@ -1,5 +1,34 @@
 import { Link } from "react-router-dom";
+import { useCookieSettings } from "@/components/CookieBanner";
 import logoSymbol from "@/assets/logo-symbol.png";
+
+export function LegalFooterLinks() {
+  const { openCookieSettings } = useCookieSettings();
+  return (
+    <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+      <Link to="/privacy" className="hover:text-foreground transition-colors">Privacy</Link>
+      <span aria-hidden="true">·</span>
+      <Link to="/terms" className="hover:text-foreground transition-colors">Terms</Link>
+      <span aria-hidden="true">·</span>
+      <Link to="/security" className="hover:text-foreground transition-colors">Security</Link>
+      <span aria-hidden="true">·</span>
+      <button type="button" onClick={openCookieSettings} className="hover:text-foreground transition-colors">
+        Cookie settings
+      </button>
+    </nav>
+  );
+}
+
+export function CompactLegalFooter() {
+  return (
+    <footer className="border-t border-border py-6 px-6">
+      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 sm:flex-row">
+        <LegalFooterLinks />
+        <p className="text-xs text-muted-foreground/70">© {new Date().getFullYear()} GridForge Energy Inc.</p>
+      </div>
+    </footer>
+  );
+}
 
 const Footer = () => {
   return (
@@ -19,6 +48,7 @@ const Footer = () => {
           >
             Demand Flexibility
           </Link>
+          <LegalFooterLinks />
           <p className="text-muted-foreground/60 text-xs">© {new Date().getFullYear()} GridForge. All rights reserved.</p>
         </div>
       </div>

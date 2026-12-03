@@ -9,3 +9,10 @@
 - [x] Document the notification host safety rule and confirm the sample secret's storage.
 - [ ] Verify the updated signed-out callback on gridforge.energy after GitHub Pages deploys the synced commit; external deployment awaits Git sync.
 - [ ] Supply a GridForge-controlled public notification URL; the current function uses a managed Cloud address, which cannot be displayed in this chat.
+
+# Public legal pages, footer links, and cookie banner
+
+- [x] Add `/privacy`, `/terms`, `/security`, footer links on every page, `/pge/connect` & `/pge/scope` links, static postbuild routes, and Consent Mode cookie banner (GPC treated as Reject).
+- [x] Add CCPA 12-month collection table, request timeline/agent/children/SPI/GPC clauses to `/privacy`, and Notice at Collection box to `/pge/connect` and `/login`.
+- [x] Verify build (`build OK`), 12 unit tests, and Playwright checks (blocking modal, `/privacy` bottom panel + padding, Reject/Accept persistence, Cookie settings, GPC, mobile overflow).
+- [ ] Confirm HTTP 200 on `https://gridforge.energy/privacy`, `/terms`, and `/security` after GitHub Pages deploys the pushed commit; currently 404 until Git sync and Pages workflow complete.

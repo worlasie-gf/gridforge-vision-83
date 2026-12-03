@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
 import PrivateMeta from "@/components/PrivateMeta";
+import { CompactLegalFooter } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Loader2, ShieldCheck, Zap } from "lucide-react";
 import logo from "@/assets/logo.png";
@@ -107,6 +108,7 @@ const ConnectPge = () => {
           )}
         </div>
       </main>
+      <CompactLegalFooter />
     </div>
   );
 };

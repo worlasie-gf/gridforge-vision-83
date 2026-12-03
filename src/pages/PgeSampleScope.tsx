@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import PgeSampleLayout from "@/components/PgeSampleLayout";
 import { Button } from "@/components/ui/button";
@@ -38,6 +39,17 @@ export default function PgeSampleScope() {
         </Select>
       </div>
       <Button onClick={approve} size="lg" className="mt-8 w-full sm:w-auto">Approve and continue <ArrowRight /></Button>
+      <p className="mt-6 text-sm text-muted-foreground">
+        Read our{" "}
+        <Link to="/privacy" className="text-foreground underline underline-offset-4 hover:text-primary">
+          Privacy Policy
+        </Link>{" "}
+        and{" "}
+        <Link to="/security" className="text-foreground underline underline-offset-4 hover:text-primary">
+          Security practices
+        </Link>
+        .
+      </p>
       {message && <p role="status" className="mt-4 text-sm leading-relaxed text-muted-foreground">{message}</p>}
     </PgeSampleLayout>
   );

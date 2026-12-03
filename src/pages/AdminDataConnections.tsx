@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
 import PrivateMeta from "@/components/PrivateMeta";
+import { CompactLegalFooter } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, RefreshCw, ShieldAlert } from "lucide-react";
@@ -113,7 +114,7 @@ const AdminDataConnections = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7FAFC]">
+    <div className="min-h-screen bg-[#F7FAFC] flex flex-col">
       <PrivateMeta title="Data Connections — GridForge Admin" />
       <header className="border-b border-[#E2E8F0] bg-white px-6 py-4 flex items-center justify-between">
         <Link to="/">
@@ -130,7 +131,7 @@ const AdminDataConnections = () => {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6 py-10">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-10">
         <h1 className="text-2xl font-semibold text-[#273A59]">Utility Data Connections</h1>
         <p className="mt-1 text-sm text-[#5A6B82]">
           Metadata only. Raw usage requires the utility data viewer permission.
@@ -265,6 +266,7 @@ const AdminDataConnections = () => {
           </table>
         </div>
       </main>
+      <CompactLegalFooter />
     </div>
   );
 };

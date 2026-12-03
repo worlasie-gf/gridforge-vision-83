@@ -20,6 +20,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { LegalFooterLinks } from "@/components/Footer";
 import logo from "@/assets/logo.png";
 
 const RESOURCE_OPTIONS = [
@@ -554,7 +555,7 @@ const DemandFlexibility = () => {
 
       {/* Footer */}
       <footer className="border-t border-border py-10 px-6">
-        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-muted-foreground">
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
           <p>
             A{" "}
             <Link to="/" className="text-foreground hover:underline">
@@ -562,6 +563,7 @@ const DemandFlexibility = () => {
             </Link>{" "}
             initiative
           </p>
+          <LegalFooterLinks />
           <a href="mailto:hello@gridforge.energy" className="hover:text-foreground transition-colors">
             hello@gridforge.energy
           </a>

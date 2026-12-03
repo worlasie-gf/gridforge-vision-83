@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { useAuth } from "@/lib/auth-context";
 import PrivateMeta from "@/components/PrivateMeta";
+import { CompactLegalFooter } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -116,6 +117,15 @@ const Login = () => {
             {error && <p className="text-sm text-red-600">{error}</p>}
             {message && <p className="text-sm text-[#4EB3A6]">{message}</p>}
 
+            <div className="rounded-lg border border-[#E2E8F0] bg-[#F7FAFC] p-3.5 text-xs leading-relaxed text-[#5A6B82]">
+              We&apos;ll collect your PG&amp;E interval usage, billing/rate data, account numbers and service address to
+              check your site against its connection limit and keep a compliance record. We don&apos;t sell your data.{" "}
+              <Link to="/privacy" className="font-medium text-[#273A59] underline underline-offset-4 hover:text-[#4EB3A6]">
+                Privacy Policy
+              </Link>
+              .
+            </div>
+
             <Button
               type="submit"
               disabled={submitting}
@@ -184,6 +194,7 @@ const Login = () => {
           </button>
         </div>
       </main>
+      <CompactLegalFooter />
     </div>
   );
 };

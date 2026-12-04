@@ -76,14 +76,14 @@ const InsideTheDemo = () => {
                 type="button"
                 onClick={() => setActive(shot)}
                 aria-label={`Open ${shot.title} full size`}
-                className="block w-full overflow-hidden rounded-xl border border-border bg-card transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl border border-border bg-card transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <img
                   src={shot.src}
                   alt={shot.title}
                   loading="lazy"
                   decoding="async"
-                  className="block h-auto w-full"
+                  className="block h-full w-full object-contain"
                 />
               </button>
               <h3 className="mt-4 font-semibold text-foreground">

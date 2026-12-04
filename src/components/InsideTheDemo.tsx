@@ -20,39 +20,42 @@ type Shot = {
   caption: string;
 };
 
+// GitHub Pages does not serve Lovable's asset paths; use the published host.
+const assetOrigin = "https://flexi-grid-trust.lovable.app";
+
 const shots: Shot[] = [
   {
-    src: startPage.url,
+    src: `${assetOrigin}${startPage.url}`,
     title: "Start as either side",
     caption:
       'Pick utility or aggregator. Every scenario is labelled simulated, measured, or your own data.',
   },
   {
-    src: watchOverview.url,
+    src: `${assetOrigin}${watchOverview.url}`,
     title: "One live view of the day",
     caption:
       "Every 15-minute reading is checked against the limit in force as the day runs.",
   },
   {
-    src: alertEscalated.url,
+    src: `${assetOrigin}${alertEscalated.url}`,
     title: "Rules decide, not AI",
     caption:
       "A site over its limit two intervals in a row is escalated to the utility by a fixed rule, with the exact readings as evidence.",
   },
   {
-    src: aiDraftApprove.url,
+    src: `${assetOrigin}${aiDraftApprove.url}`,
     title: "AI drafts, a person sends",
     caption:
       "The AI writes the message and says why. Nothing goes out until someone approves it.",
   },
   {
-    src: trustChecklist.url,
+    src: `${assetOrigin}${trustChecklist.url}`,
     title: "Can you trust today's readings?",
     caption:
       "Eight checks, each with its proof one click away. Here, three stored readings no longer match what arrived.",
   },
   {
-    src: treeChangedReading.url,
+    src: `${assetOrigin}${treeChangedReading.url}`,
     title: "Find the changed reading",
     caption:
       "Follow the red branch down to the reading that was edited, and see the original value it arrived with.",

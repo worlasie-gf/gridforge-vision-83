@@ -6,3 +6,4 @@
 - Generate physical HTML entry files for the sample registration paths and public legal/security pages during postbuild so GitHub Pages serves direct requests without depending on its 404 fallback.
 - Encrypt sample callback codes with a dedicated server-only secret derived into an AES-GCM key; never modify the existing integration encryption secret for sample testing.
 - Accept signed-out sample callbacks only as validated, encrypted, unverified pending inbox entries through the server function; no browser database writes or customer attribution, because PG&E may return visitors without an app session.
+- Resolve demo screenshot asset pointers against the published Lovable host, because the external GitHub Pages site does not serve Lovable's asset infrastructure paths.

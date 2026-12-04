@@ -72,7 +72,7 @@ describe("cookie consent rules", () => {
     expect(await needsAnswer(["analytics"])).toBe(false);
   });
 
-  it("blocks normal pages with a modal dialog and uses a non-modal panel on /privacy", async () => {
+  it("shows a non-blocking privacy card without locking the page and saves the visitor choice", async () => {
     const { unmount } = render(
       <MemoryRouter initialEntries={["/"]}>
         <ConsentShell>
@@ -80,8 +80,10 @@ describe("cookie consent rules", () => {
         </ConsentShell>
       </MemoryRouter>,
     );
-    const dialog = await screen.findByRole("dialog");
-    expect(dialog).toHaveAttribute("aria-modal", "true");
+    const panel = await screen.findByRole("region", { name: "Your privacy choices" });
+    expect(panel).not.toHaveAttribute("aria-modal");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.body.style.overflow).not.toBe("hidden");
     const buttons = screen.getAllByRole("button");
     expect(buttons[0]).toHaveTextContent("Reject all");
     expect(buttons[1]).toHaveTextContent("Accept all");
@@ -94,7 +96,7 @@ describe("cookie consent rules", () => {
         </ConsentShell>
       </MemoryRouter>,
     );
-    await screen.findByText("Your privacy choices");
+    await screen.findByRole("region", { name: "Your privacy choices" });
     expect(screen.queryByRole("dialog")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Reject all" }));
     await waitFor(() => expect(screen.queryByText("Your privacy choices")).toBeNull());

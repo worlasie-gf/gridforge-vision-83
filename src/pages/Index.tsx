@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import HowItWorks from "@/components/HowItWorks";
 import HowWeFitSection from "@/components/HowWeFitSection";
+import InsideTheDemo from "@/components/InsideTheDemo";
 import LeadCaptureModal from "@/components/LeadCaptureModal";
 import ProblemSection from "@/components/ProblemSection";
 import TripleWinSection from "@/components/TripleWinSection";
@@ -29,6 +30,7 @@ const Index = () => {
           <HowItWorks />
         </div>
       </section>
+      <InsideTheDemo />
       <ProblemSection />
       <WhyItMattersSection />
       <HowWeFitSection />

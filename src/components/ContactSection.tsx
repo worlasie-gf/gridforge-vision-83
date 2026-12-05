@@ -77,12 +77,12 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-28 px-6 section-light">
+    <section id="contact" className="py-20 md:py-24 px-6 bg-background">
       <div className="max-w-5xl mx-auto">
         <div className="max-w-2xl">
-          <h2 className="text-3xl md:text-5xl font-display font-bold tracking-tight mb-4 text-foreground">
+          <h1 className="text-3xl md:text-5xl font-display font-bold tracking-tight mb-4 text-foreground">
             Tell us what you're working on
-          </h2>
+          </h1>
           <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
             A program to verify or a workflow to automate, we'll tell you honestly what it would take.
           </p>

@@ -49,9 +49,9 @@ const steps = [
 
 const ProjectsSection = () => {
   return (
-    <section id="projects" className="py-28 px-6 section-light">
+    <section id="projects" className="py-20 md:py-24 px-6 bg-background">
       <div className="max-w-5xl mx-auto">
-        <motion.h2
+        <motion.h1
           className="text-3xl md:text-5xl font-display font-bold tracking-tight mb-6 text-foreground max-w-3xl"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -59,7 +59,7 @@ const ProjectsSection = () => {
           transition={{ duration: 0.6 }}
         >
           Projects
-        </motion.h2>
+        </motion.h1>
         <motion.p
           className="text-lg text-muted-foreground max-w-3xl mb-14 leading-relaxed"
           initial={{ opacity: 0, y: 20 }}

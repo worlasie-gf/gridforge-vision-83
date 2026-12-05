@@ -21,7 +21,7 @@ const principles = [
 
 const PrinciplesSection = () => {
   return (
-    <section id="principles" className="py-28 px-6 bg-background">
+    <section id="principles" className="py-28 px-6 section-light">
       <div className="max-w-5xl mx-auto">
         <motion.h2
           className="text-3xl md:text-5xl font-display font-bold tracking-tight mb-14 text-foreground max-w-3xl"

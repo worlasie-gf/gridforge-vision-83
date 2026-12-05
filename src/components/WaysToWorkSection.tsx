@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 const paths = [
   {
@@ -6,14 +7,14 @@ const paths = [
     label: "Ongoing",
     body: "For utility and aggregator programs. GridForge independently checks what was delivered against what was agreed, every 15 minutes, and keeps a record that shows if anything is changed later.",
     linkLabel: "How it works",
-    href: "#how",
+    to: "/how-it-works",
   },
   {
     title: "Projects",
     label: "Fixed scope",
     body: "For one workflow that eats your team's time. We automate reports, data intake and reconciliation, delivered in weeks, and leave your data ready for the platform.",
     linkLabel: "See projects",
-    href: "#projects",
+    to: "/projects",
   },
 ];
 
@@ -56,15 +57,15 @@ const WaysToWorkSection = () => {
               </div>
 
               <div>
-                <a
-                  href={item.href}
+                <Link
+                  to={item.to}
                   className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:opacity-80 transition-opacity rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
                 >
                   {item.linkLabel}
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                </a>
+                </Link>
               </div>
             </motion.div>
           ))}

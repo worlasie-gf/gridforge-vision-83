@@ -5,7 +5,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import Index from "./pages/Index";
-import Demo from "./pages/Demo";
+import HowItWorksPage from "./pages/HowItWorksPage";
+import Projects from "./pages/Projects";
+import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import DemandFlexibility from "./pages/DemandFlexibility";
 import Login from "./pages/Login";
@@ -50,7 +52,10 @@ const App = () => (
           <ConsentShell>
             <Routes>
               <Route path="/" element={<Index />} />
-              <Route path="/demo" element={<Demo />} />
+              <Route path="/how-it-works" element={<HowItWorksPage />} />
+              <Route path="/demo" element={<HowItWorksPage />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/contact" element={<Contact />} />
               <Route path="/demand-flexibility" element={<DemandFlexibility />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />

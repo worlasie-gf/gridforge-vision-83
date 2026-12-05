@@ -62,11 +62,15 @@ const shots: Shot[] = [
   },
 ];
 
-const InsideTheDemo = () => {
+type InsideTheDemoProps = {
+  id?: string;
+};
+
+const InsideTheDemo = ({ id = "demo" }: InsideTheDemoProps) => {
   const [active, setActive] = useState<Shot | null>(null);
 
   return (
-    <section id="inside-the-demo" className="py-28 px-6">
+    <section id={id} className="py-28 px-6 bg-background">
       <div className="max-w-5xl mx-auto">
         <h2 className="text-3xl md:text-5xl font-display font-bold tracking-tight mb-14 text-foreground">
           Inside the demo
